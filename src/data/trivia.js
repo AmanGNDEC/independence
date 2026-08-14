@@ -1,0 +1,82 @@
+export const TRIVIA_QUESTIONS = [
+  {
+    emoji: '🚶‍♂️🧂🌊',
+    hint: 'A historic march against salt tax',
+    answer: 'dandi march',
+    aliases: ['dandi', 'salt march', 'dandi salt march', 'salt satyagraha', 'dandi yatra'],
+  },
+  {
+    emoji: '🦁🏰🇮🇳',
+    hint: 'Official symbol of India',
+    answer: 'national emblem',
+    aliases: ['emblem', 'ashoka emblem', 'ashoka pillar', 'lion capital', 'ashok stambh', 'national seal'],
+  },
+  {
+    emoji: '🎡🌅🕊️',
+    hint: 'Delhi landmark, Independence Day flag hoisting',
+    answer: 'red fort',
+    aliases: ['lal qila', 'lal kila', 'redfort', 'lalkila', 'lal qila delhi'],
+  },
+  {
+    emoji: '👨‍🦳🕉️✊',
+    hint: 'Father of the Nation',
+    answer: 'gandhi',
+    aliases: [
+      'mahatma gandhi',
+      'gandi',
+      'mahatma gandi',
+      'bapu',
+      'mohandas gandhi',
+      'mk gandhi',
+      'm k gandhi',
+      'gandhiji',
+      'gandiji',
+      'bapuji',
+    ],
+  },
+  {
+    emoji: '🏏🇮🇳🏆',
+    hint: '1983 World Cup hero captain',
+    answer: 'kapil dev',
+    aliases: ['kapil', 'kapildev', 'kapil dev nikhanj', 'paaji'],
+  },
+  {
+    emoji: '🚀🔴🌙',
+    hint: 'ISRO Mars mission nickname',
+    answer: 'mangalyaan',
+    aliases: ['mangal mission', 'mars orbiter mission', 'mom', 'mangalyan', 'mars mission', 'mangalyaan 1'],
+  },
+  {
+    emoji: '🎵🎻🇮🇳',
+    hint: 'National song of India',
+    answer: 'vande mataram',
+    aliases: ['vande', 'vande matram', 'vande maataram', 'vandemataram', 'vande matram song'],
+  },
+  {
+    emoji: '🐯🌿🏞️',
+    hint: 'National animal of India',
+    answer: 'tiger',
+    aliases: ['bengal tiger', 'national tiger', 'royal bengal tiger', 'bagh', 'sher'],
+  },
+  {
+    emoji: '🏛️⚖️📜',
+    hint: 'Supreme law-making body of India',
+    answer: 'parliament',
+    aliases: ['indian parliament', 'sansad', 'sansad bhavan', 'parliament house'],
+  },
+  {
+    emoji: '🔬⚛️🇮🇳',
+    hint: 'Missile Man & former President',
+    answer: 'apj abdul kalam',
+    aliases: [
+      'abdul kalam',
+      'kalam',
+      'dr kalam',
+      'dr apj abdul kalam',
+      'a p j abdul kalam',
+      'abdul kalam sir',
+      'missile man',
+    ],
+  },
+]
+
