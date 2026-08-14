@@ -4,11 +4,22 @@ import { Play, RotateCcw, Trophy, Timer, Zap } from 'lucide-react'
 import { useScore } from '../../context/ScoreContext'
 import PlayerPrompt from '../PlayerPrompt'
 
-const GAME_DURATION = 45
+const GAME_DURATION = 30
 const CANVAS_W = 600
 const CANVAS_H = 400
 
-function drawKite(ctx, x, y, size, isPlayer) {
+const KITE_COLORS = [
+  { fill: '#64748b', stroke: '#334155' }, // Slate grey
+  { fill: '#ef4444', stroke: '#991b1b' }, // Crimson
+  { fill: '#8b5cf6', stroke: '#5b21b6' }, // Violet
+  { fill: '#06b6d4', stroke: '#0e7490' }, // Cyan
+  { fill: '#f59e0b', stroke: '#b45309' }, // Amber
+  { fill: '#ec4899', stroke: '#9d174d' }, // Pink
+  { fill: '#10b981', stroke: '#047857' }, // Emerald
+  { fill: '#3b82f6', stroke: '#1d4ed8' }, // Cobalt
+]
+
+function drawKite(ctx, x, y, size, isPlayer, colorStyle) {
   ctx.save()
   ctx.translate(x, y)
 
@@ -26,17 +37,17 @@ function drawKite(ctx, x, y, size, isPlayer) {
     grad.addColorStop(1, '#138808')
     ctx.fillStyle = grad
   } else {
-    ctx.fillStyle = '#64748b'
+    ctx.fillStyle = colorStyle?.fill || '#64748b'
   }
   ctx.fill()
-  ctx.strokeStyle = isPlayer ? '#000080' : '#475569'
+  ctx.strokeStyle = isPlayer ? '#000080' : (colorStyle?.stroke || '#475569')
   ctx.lineWidth = 2
   ctx.stroke()
 
   ctx.beginPath()
   ctx.moveTo(0, size * 0.3)
   ctx.quadraticCurveTo(5, size * 1.5, 0, size * 2.5)
-  ctx.strokeStyle = '#000080'
+  ctx.strokeStyle = isPlayer ? '#000080' : (colorStyle?.stroke || '#475569')
   ctx.lineWidth = 1.5
   ctx.stroke()
 
@@ -68,12 +79,13 @@ export default function PatangBaazi() {
   const initGame = useCallback(() => {
     const state = {
       player: { x: CANVAS_W / 2, y: CANVAS_H - 80, vx: 0, vy: -2, size: 28 },
-      opponents: Array.from({ length: 4 }, (_, i) => ({
-        x: 80 + i * 130,
-        y: 60 + Math.random() * 80,
-        vx: (Math.random() - 0.5) * 3,
-        vy: 1 + Math.random() * 2,
-        size: 22,
+      opponents: Array.from({ length: 8 }, (_, i) => ({
+        x: 50 + i * 65,
+        y: 40 + Math.random() * 120,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 0.8 + Math.random() * 2,
+        size: 20 + Math.floor(Math.random() * 6),
+        color: KITE_COLORS[i % KITE_COLORS.length],
         alive: true,
       })),
       clouds: Array.from({ length: 5 }, (_, i) => ({
@@ -138,23 +150,34 @@ export default function PatangBaazi() {
         if (c.x > CANVAS_W + 50) c.x = -80
       })
 
-      opponents.forEach((opp) => {
-        if (!opp.alive) return
+      opponents.forEach((opp, i) => {
+        if (!opp.alive) {
+          // Respawn cut kite after a brief moment from top or sides
+          if (state.frame % 90 === 0 && Math.random() > 0.4) {
+            opp.alive = true
+            opp.x = Math.random() > 0.5 ? 20 : CANVAS_W - 20
+            opp.y = 30 + Math.random() * 100
+            opp.vx = (Math.random() - 0.5) * 3.5
+            opp.vy = 0.8 + Math.random() * 2
+            opp.color = KITE_COLORS[i % KITE_COLORS.length]
+          }
+          return
+        }
         opp.x += opp.vx
         opp.y += opp.vy
         if (opp.x < 30 || opp.x > CANVAS_W - 30) opp.vx *= -1
-        if (opp.y < 30 || opp.y > CANVAS_H * 0.6) opp.vy *= -1
+        if (opp.y < 30 || opp.y > CANVAS_H * 0.65) opp.vy *= -1
 
         const dx = player.x - opp.x
         const dy = player.y - opp.y
         const dist = Math.hypot(dx, dy)
-        if (dist < player.size + opp.size - 5) {
-          if (player.vy < opp.vy - 0.5) {
+        if (dist < player.size + opp.size - 4) {
+          if (player.vy < opp.vy - 0.3) {
             opp.alive = false
             state.score += 150
             setScore(state.score)
           } else {
-            state.score = Math.max(0, state.score - 30)
+            state.score = Math.max(0, state.score - 25)
             setScore(state.score)
             player.vy = 3
           }
@@ -185,7 +208,7 @@ export default function PatangBaazi() {
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H)
 
       clouds.forEach((c) => drawCloud(ctx, c.x, c.y, c.w, c.h))
-      opponents.filter((o) => o.alive).forEach((o) => drawKite(ctx, o.x, o.y, o.size, false))
+      opponents.filter((o) => o.alive).forEach((o) => drawKite(ctx, o.x, o.y, o.size, false, o.color))
       drawKite(ctx, player.x, player.y, player.size, true)
 
       animId = requestAnimationFrame(loop)
