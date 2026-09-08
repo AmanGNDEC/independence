@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti'
 import { Timer, Flame, CheckCircle, XCircle, RotateCcw } from 'lucide-react'
 import { TRIVIA_QUESTIONS } from '../../data/trivia'
 import { useScore } from '../../context/ScoreContext'
-import { checkAnswer, getMatchQuality } from '../../utils/answerMatch'
+import { getMatchQuality } from '../../utils/answerMatch'
 import PlayerPrompt from '../PlayerPrompt'
 
 const QUESTION_TIME = 15
@@ -109,12 +109,12 @@ export default function DesiDecode() {
     return (
       <>
         <div className="text-center py-8 sm:py-12">
-          <p className="text-5xl sm:text-6xl mb-4">🧩</p>
-          <h3 className="font-display text-xl font-bold text-navy mb-2">Desi Decode</h3>
-          <p className="text-navy/60 mb-6 max-w-md mx-auto px-4 text-sm sm:text-base">10 emoji puzzles · 15 seconds each · Build streaks for bonus points!</p>
+          <p className="text-5xl sm:text-6xl mb-4">🧠</p>
+          <h3 className="font-display text-xl font-bold text-navy mb-2">Meme Matrix</h3>
+          <p className="text-navy/60 mb-6 max-w-md mx-auto px-4 text-sm sm:text-base">10 rapid-fire culture drops · 15 seconds each · Stack streaks and farm points.</p>
           <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={start}
             className="px-8 py-3 rounded-xl bg-emerald text-white font-semibold shadow-lg shadow-emerald/30">
-            Start Decoding
+            Enter Matrix
           </motion.button>
         </div>
         <PlayerPrompt open={showPrompt} onClose={() => setShowPrompt(false)} />

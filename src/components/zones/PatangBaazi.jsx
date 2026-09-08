@@ -201,11 +201,23 @@ export default function PatangBaazi() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H)
 
       const skyGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H)
-      skyGrad.addColorStop(0, '#87CEEB')
-      skyGrad.addColorStop(0.6, '#B0E0E6')
-      skyGrad.addColorStop(1, '#E8F5E9')
+      skyGrad.addColorStop(0, '#111535')
+      skyGrad.addColorStop(0.55, '#20245b')
+      skyGrad.addColorStop(1, '#302049')
       ctx.fillStyle = skyGrad
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H)
+
+      ctx.strokeStyle = 'rgba(124, 241, 205, 0.13)'
+      ctx.lineWidth = 1
+      for (let x = -400; x < CANVAS_W + 400; x += 38) {
+        ctx.beginPath()
+        ctx.moveTo(x, CANVAS_H)
+        ctx.lineTo(CANVAS_W / 2 + (x - CANVAS_W / 2) * 0.18, CANVAS_H * 0.56)
+        ctx.stroke()
+      }
+      for (let y = CANVAS_H * 0.6; y < CANVAS_H; y += 25) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CANVAS_W, y); ctx.stroke()
+      }
 
       clouds.forEach((c) => drawCloud(ctx, c.x, c.y, c.w, c.h))
       opponents.filter((o) => o.alive).forEach((o) => drawKite(ctx, o.x, o.y, o.size, false, o.color))
@@ -285,7 +297,7 @@ export default function PatangBaazi() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-saffron text-white font-semibold shadow-lg shadow-saffron/30"
           >
             {gameOver ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            {gameOver ? 'Play Again' : 'Start Game'}
+            {gameOver ? 'Run It Back' : 'Launch Run'}
           </motion.button>
         )}
       </div>
@@ -295,11 +307,11 @@ export default function PatangBaazi() {
           ref={canvasRef}
           width={CANVAS_W}
           height={CANVAS_H}
-          className="w-full h-auto block bg-sky-200"
+          className="w-full h-auto block bg-[#171b47]"
         />
         {!playing && !gameOver && (
           <div className="absolute inset-0 flex items-center justify-center bg-navy/20 backdrop-blur-[2px]">
-            <p className="text-white font-display font-bold text-lg drop-shadow-lg">Press Start to fly! 🪁</p>
+            <p className="text-white font-display font-bold text-lg drop-shadow-lg">LOCK IN. OWN THE SKY. 🛸</p>
           </div>
         )}
         {gameOver && (
@@ -338,7 +350,7 @@ export default function PatangBaazi() {
           ⬇ Dheel (Release)
         </motion.button>
       </div>
-      <p className="text-center text-xs text-navy/40 px-2">Use arrow keys or Kheech/Dheel buttons · Cut grey kites · Avoid storm clouds</p>
+      <p className="text-center text-xs text-navy/40 px-2">Use arrow keys or the control pads · intercept rival flyers · dodge the storm grid</p>
       <PlayerPrompt open={showPrompt} onClose={() => setShowPrompt(false)} />
     </div>
   )

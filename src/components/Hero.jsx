@@ -6,10 +6,10 @@ import Photobooth from './zones/Photobooth'
 import TimeCapsule from './zones/TimeCapsule'
 
 const TABS = [
-  { id: 'patang', label: 'Patang Baazi', emoji: '🪁', desc: 'Kite Flying Canvas Game' },
-  { id: 'decode', label: 'Desi Decode', emoji: '🧩', desc: 'Emoji & History Riddles' },
-  { id: 'photo', label: 'Tricolor Photobooth', emoji: '📸', desc: 'Badge Maker' },
-  { id: 'capsule', label: 'India @ 2047', emoji: '🔮', desc: 'Time Capsule Pass' },
+  { id: 'patang', label: 'Skyline Drift', emoji: '🛸', desc: '30-second sky battle' },
+  { id: 'decode', label: 'Meme Matrix', emoji: '🧠', desc: 'Speed-run India trivia' },
+  { id: 'photo', label: 'Aura Lab', emoji: '🪩', desc: 'Create your flex card' },
+  { id: 'capsule', label: 'Vision Vault', emoji: '🔮', desc: 'Drop a note for 2047' },
 ]
 
 const ZONE_COMPONENTS = {
@@ -32,20 +32,16 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <motion.div
-            animate={{ rotate: [0, 5, -5, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-            className="inline-block text-5xl sm:text-6xl mb-4"
-          >
-            🇮🇳
-          </motion.div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-[10px] sm:text-xs uppercase tracking-[0.22em] text-emerald mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse" /> Live / Freshers 2026
+          </div>
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight mb-3">
-            <span className="text-gradient-tricolor">Azaadi Fest 2026</span>
+            <span className="text-gradient-tricolor">FREEDOM.FWD</span>
           </h1>
-          <p className="text-lg sm:text-xl text-navy/60 font-medium">
-            Independence Day Gaming & Creative Arena
+          <p className="text-lg sm:text-xl text-navy/70 font-medium">
+            India’s next-gen Independence Day playground.
           </p>
-          <p className="text-sm text-navy/40 mt-2">Welcome, Freshers! Pick a zone and start earning points 🎉</p>
+          <p className="text-sm text-navy/50 mt-2">Four drops. One leaderboard. Maximum main-character energy.</p>
         </motion.div>
 
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 px-1">
@@ -57,14 +53,14 @@ export default function Hero() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative px-3 sm:px-5 py-2 sm:py-3 rounded-2xl text-xs sm:text-base font-semibold transition-all ${
                 activeTab === tab.id
-                  ? 'text-white shadow-lg'
+                  ? 'text-navy shadow-lg'
                   : 'glass-dark text-navy/70 hover:text-navy'
               }`}
             >
               {activeTab === tab.id && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-saffron to-emerald"
+                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-saffron via-[#ffe2a3] to-emerald"
                   transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                 />
               )}
@@ -81,7 +77,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8 min-h-[360px] sm:min-h-[400px] shadow-xl"
+          className="scanline glass rounded-2xl sm:rounded-3xl p-4 sm:p-8 min-h-[360px] sm:min-h-[400px] shadow-2xl relative"
         >
           <div className="mb-6 text-center">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-navy">

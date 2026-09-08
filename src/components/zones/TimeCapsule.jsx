@@ -52,11 +52,11 @@ export default function TimeCapsule() {
     ctx.fillStyle = '#FF9933'
     ctx.font = 'bold 28px sans-serif'
     ctx.textAlign = 'center'
-    ctx.fillText('🇮🇳 INDIA @ 2047', W / 2, 130)
+    ctx.fillText('✦ VISION VAULT / 2047', W / 2, 130)
 
     ctx.fillStyle = 'rgba(255,255,255,0.5)'
     ctx.font = '20px sans-serif'
-    ctx.fillText('TIME CAPSULE DIGITAL PASS', W / 2, 170)
+    ctx.fillText('A FUTURE-FACING DIGITAL TOKEN', W / 2, 170)
 
     ctx.fillStyle = '#FFFFFF'
     ctx.font = 'bold 64px sans-serif'
@@ -128,7 +128,7 @@ export default function TimeCapsule() {
       <div className="flex flex-col items-center gap-6">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           className="flex items-center gap-2 text-emerald font-semibold">
-          <Sparkles className="w-5 h-5" /> Your Time Capsule is Sealed!
+          <Sparkles className="w-5 h-5" /> Your future note is sealed!
         </motion.div>
 
         <div className="relative rounded-2xl overflow-hidden shadow-2xl glow-emerald" style={{ width: 320, height: 400 }}>
@@ -153,7 +153,7 @@ export default function TimeCapsule() {
     <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-5">
       <div className="text-center mb-6">
         <Rocket className="w-10 h-10 text-navy mx-auto mb-2 animate-float" />
-        <p className="text-navy/60 text-sm">Seal your vision for India @ 2047 in a holographic digital pass</p>
+          <p className="text-navy/60 text-sm">Make a bold prediction. We’ll turn it into a 2047 holographic ID.</p>
       </div>
 
       <div>
@@ -182,11 +182,11 @@ export default function TimeCapsule() {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-navy mb-1.5">Your 2047 Prediction (2 lines)</label>
+        <label className="block text-sm font-semibold text-navy mb-1.5">Your 2047 hot take</label>
         <textarea
           value={form.prediction}
           onChange={(e) => setForm({ ...form, prediction: e.target.value.slice(0, 200) })}
-          placeholder="India will become a global tech leader with..."
+          placeholder="In 2047, India will be the place where..."
           required
           rows={3}
           maxLength={200}
@@ -201,7 +201,7 @@ export default function TimeCapsule() {
         type="submit"
         className="w-full py-3.5 rounded-xl bg-gradient-to-r from-saffron via-white to-emerald text-navy font-display font-bold text-lg shadow-lg hover:shadow-xl transition-shadow"
       >
-        🔮 Generate Holographic Pass
+        ✦ Seal My Vision
       </motion.button>
     </form>
   )

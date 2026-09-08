@@ -6,24 +6,24 @@ import { useScore } from '../../context/ScoreContext'
 const OVERLAYS = [
   {
     id: 'freedom',
-    label: 'Freedom Vibe 2026',
+    label: 'Future Famous',
     accent: '#FF9933',
     tagline: 'Celebrating 79 Years of Freedom',
-    badge: '🇮🇳 AZAADI FEST 2026',
+    badge: '✦ FREEDOM.FWD / 2026',
   },
   {
     id: 'fresher',
-    label: 'Proud Indian Fresher',
+    label: 'Campus Icon',
     accent: '#138808',
     tagline: 'First Year · Infinite Dreams',
-    badge: '🎓 PROUD INDIAN FRESHER',
+    badge: '✦ NEXT GEN / GNDEC',
   },
   {
     id: 'scie',
-    label: 'Engineered by SCIE',
+    label: 'Built Different',
     accent: '#000080',
     tagline: 'SCIE — IEI · GNDEC Ludhiana',
-    badge: '⚙️ ENGINEERED BY SCIE',
+    badge: '✦ SCIE // IEI',
   },
 ]
 
@@ -243,7 +243,7 @@ export default function Photobooth() {
           onClick={() => fileRef.current?.click()}
           className="flex items-center gap-2 px-5 py-3 rounded-xl glass-dark text-navy font-semibold hover:glow-saffron transition-all"
         >
-          <Upload className="w-5 h-5" /> Upload Photo
+          <Upload className="w-5 h-5" /> Add a Pic
         </motion.button>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleUpload} />
 
@@ -254,7 +254,7 @@ export default function Photobooth() {
             disabled={cameraLoading}
             className="flex items-center gap-2 px-5 py-3 rounded-xl bg-navy text-white font-semibold shadow-lg hover:shadow-navy/40 transition-all disabled:opacity-50"
           >
-            <Camera className="w-5 h-5" /> {cameraLoading ? 'Opening Camera...' : 'Snap from Camera'}
+            <Camera className="w-5 h-5" /> {cameraLoading ? 'Opening Camera...' : 'Open Cam'}
           </motion.button>
         ) : (
           <div className="flex items-center gap-2">
@@ -298,7 +298,7 @@ export default function Photobooth() {
       {/* Photo Filters Section */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-navy/50 text-center mb-2 flex items-center justify-center gap-1">
-          <SlidersHorizontal className="w-3.5 h-3.5" /> 1. Choose Photo Filter
+          <SlidersHorizontal className="w-3.5 h-3.5" /> 01 / Pick your aura
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
           {PHOTO_FILTERS.map((f) => (
@@ -320,7 +320,7 @@ export default function Photobooth() {
       {/* Badge Overlays Section */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-navy/50 text-center mb-2 flex items-center justify-center gap-1">
-          <Sparkles className="w-3.5 h-3.5" /> 2. Choose Badge Theme
+          <Sparkles className="w-3.5 h-3.5" /> 02 / Pick your drop
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
           {OVERLAYS.map((o) => (
@@ -356,11 +356,10 @@ export default function Photobooth() {
           onClick={download}
           className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-saffron to-saffron/80 text-white font-semibold shadow-lg shadow-saffron/30"
         >
-          <Download className="w-5 h-5" /> Download Story Card
+          <Download className="w-5 h-5" /> Export Flex Card
         </motion.button>
         <p className="text-xs text-navy/40">1080×1920 HD · Perfect for Instagram Story & WhatsApp Status</p>
       </div>
     </div>
   )
 }
-

@@ -4,10 +4,10 @@ import { Share2, X, Download, Trophy } from 'lucide-react'
 import { useScore } from '../context/ScoreContext'
 
 const ZONE_LABELS = {
-  patang: { label: 'Patang Baazi', emoji: '🪁', color: '#FF9933' },
-  decode: { label: 'Desi Decode', emoji: '🧩', color: '#138808' },
-  photobooth: { label: 'Tricolor Photobooth', emoji: '📸', color: '#000080' },
-  capsule: { label: 'India @ 2047', emoji: '🔮', color: '#FF9933' },
+  patang: { label: 'Skyline Drift', emoji: '🛸', color: '#FF9933' },
+  decode: { label: 'Meme Matrix', emoji: '🧠', color: '#38F5B0' },
+  photobooth: { label: 'Aura Lab', emoji: '🪩', color: '#69AFFF' },
+  capsule: { label: 'Vision Vault', emoji: '🔮', color: '#FF9933' },
 }
 
 export default function ShareScorecard({ open, onClose }) {
@@ -39,11 +39,11 @@ export default function ShareScorecard({ open, onClose }) {
     ctx.fillStyle = '#FFFFFF'
     ctx.font = 'bold 48px sans-serif'
     ctx.textAlign = 'center'
-    ctx.fillText('AZAADI FEST 2026', 540, 140)
+    ctx.fillText('FREEDOM.FWD', 540, 140)
 
     ctx.font = '28px sans-serif'
     ctx.fillStyle = 'rgba(255,255,255,0.7)'
-    ctx.fillText('SCIE — IEI Scorecard', 540, 190)
+    ctx.fillText('SCIE — IEI // PLAYER STATS', 540, 190)
 
     ctx.font = 'bold 64px sans-serif'
     ctx.fillStyle = '#FF9933'

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-saffron: #FF9933;
-  --color-emerald: #138808;
-  --color-navy: #000080;
-  --color-warm-white: #FAFAF8;
-  --color-slate-warm: #F1F0EB;
+  --color-saffron: #ff8a3d;
+  --color-emerald: #38f5b0;
+  --color-navy: #080b25;
+  --color-warm-white: #f4f7ff;
+  --color-slate-warm: #131735;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Outfit", system-ui, sans-serif;
 }
@@ -21,8 +21,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--color-warm-white);
-  color: #1a1a2e;
+  background: #070919;
+  color: var(--color-warm-white);
   overflow-x: hidden;
 }
 
@@ -35,29 +35,29 @@ body {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, rgba(28, 31, 68, 0.76), rgba(12, 15, 40, 0.68));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(186, 195, 255, 0.17);
 }
 
 .glass-dark {
-  background: rgba(0, 0, 80, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 80, 0.12);
+  border: 1px solid rgba(186, 195, 255, 0.12);
 }
 
 .glow-saffron {
-  box-shadow: 0 0 30px rgba(255, 153, 51, 0.25), 0 0 60px rgba(255, 153, 51, 0.1);
+  box-shadow: 0 0 30px rgba(255, 107, 56, 0.28), 0 0 70px rgba(255, 107, 56, 0.12);
 }
 
 .glow-emerald {
-  box-shadow: 0 0 30px rgba(19, 136, 8, 0.25), 0 0 60px rgba(19, 136, 8, 0.1);
+  box-shadow: 0 0 30px rgba(56, 245, 176, 0.22), 0 0 70px rgba(56, 245, 176, 0.1);
 }
 
 .text-gradient-tricolor {
-  background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 45%, #138808 100%);
+  background: linear-gradient(100deg, #ff8a3d 0%, #ffdc8a 35%, #ffffff 52%, #61f6c1 80%, #44a8ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -65,11 +65,43 @@ body {
 
 .ambient-bg {
   background:
-    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(255, 153, 51, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(19, 136, 8, 0.12), transparent),
-    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0, 0, 128, 0.08), transparent),
-    var(--color-warm-white);
+    radial-gradient(ellipse 65% 45% at 8% -8%, rgba(255, 99, 70, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 35% at 92% 5%, rgba(68, 168, 255, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 50% 55%, rgba(135, 68, 255, 0.16), transparent 70%),
+    #070919;
+  position: relative;
 }
+
+.ambient-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: linear-gradient(rgba(150, 170, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 170, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+
+.text-navy { color: #f4f7ff !important; }
+.text-navy\/70 { color: rgba(233, 238, 255, .72) !important; }
+.text-navy\/60 { color: rgba(220, 227, 255, .60) !important; }
+.text-navy\/50 { color: rgba(209, 218, 255, .52) !important; }
+.text-navy\/40 { color: rgba(197, 208, 255, .42) !important; }
+.text-navy\/30 { color: rgba(197, 208, 255, .34) !important; }
+.border-navy\/10, .border-navy\/5 { border-color: rgba(180, 193, 255, .12) !important; }
+.bg-navy\/5 { background-color: rgba(255, 255, 255, .045) !important; }
+.bg-navy\/10 { background-color: rgba(255, 255, 255, .08) !important; }
+.bg-navy { background-color: #171b47 !important; }
+
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15%, 70% { opacity: .7; }
+  100% { transform: translateY(800%); opacity: 0; }
+}
+
+.scanline { overflow: hidden; }
+.scanline::after { content: ''; position: absolute; left: 0; right: 0; height: 20%; top: 0; pointer-events: none; background: linear-gradient(transparent, rgba(115, 246, 217, .08), transparent); animation: scan 7s linear infinite; }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
